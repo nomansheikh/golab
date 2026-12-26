@@ -1,0 +1,17 @@
+<!doctype html>
+<title>{{.Title}}</title>
+<h1>{{.Title}}</h1>
+<form id="contact">
+    <input name="name" placeholder="Name">
+    <input name="email" placeholder="Email">
+    <textarea name="message"></textarea>
+    <button>Send</button>
+</form>
+<script>
+    document.getElementById('contact').onsubmit = async (e) => {
+        e.preventDefault()
+        const body = JSON.stringify(Object.fromEntries(new FormData(e.target)))
+        const res = await fetch('/api/messages', {method: 'POST', headers: {'Content-Type': 'application/json'}, body})
+        alert(res.status === 201 ? 'Sent' : JSON.stringify(await res.json()))
+    }
+</script>
