@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"html/template"
+	"log"
 	"net/http"
 	"net/mail"
 	"strings"
@@ -22,7 +23,7 @@ var files embed.FS
 func main() {
 	err := http.ListenAndServe(":8080", routes())
 	if err != nil {
-		return
+		log.Fatal(err)
 	}
 }
 

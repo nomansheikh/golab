@@ -12,6 +12,6 @@
         e.preventDefault()
         const body = JSON.stringify(Object.fromEntries(new FormData(e.target)))
         const res = await fetch('/api/messages', {method: 'POST', headers: {'Content-Type': 'application/json'}, body})
-        alert(res.status === 201 ? 'Sent' : JSON.stringify(await res.json()))
+        alert(res.ok ? 'Sent' : JSON.stringify(await res.json()))
     }
 </script>
